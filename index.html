@@ -7,31 +7,653 @@
     <link rel="stylesheet" href="dist/output.css" />
     <link rel="stylesheet" href="node_modules/charts.css/dist/charts.min.css" />
   </head>
-  <body>
-    <header>
-      <h1>Creator Dashboard</h1>
-    </header>
+  <body class="lg:grid lg:grid-cols-[16rem_1fr] lg:grid-rows-[auto_1fr_auto] min-h-screen">
 
-    <aside>
-      <nav>
+    <!-- ===== SIDEBAR (lg+) ===== -->
+    <aside class="hidden lg:flex lg:flex-col lg:gap-8 lg:bg-gray-900 lg:text-white lg:p-6 lg:row-span-3">
+      <div class="text-xl font-bold tracking-tight">Creator Panel</div>
+      <nav aria-label="Main navigation" class="flex flex-col gap-4">
+        <a href="#kpis" class="text-gray-300 hover:text-white transition-colors">KPIs</a>
+        <a href="#drivers" class="text-gray-300 hover:text-white transition-colors">Performance Drivers</a>
+        <a href="#details" class="text-gray-300 hover:text-white transition-colors">Details &amp; Alerts</a>
       </nav>
+      <div class="mt-auto text-sm text-gray-500">Period: Dec 2026</div>
     </aside>
 
-    <main>
-      <section>
-        <h2>Key Performance Indicators</h2>
+    <!-- ===== TOP BAR (mobile/tablet) ===== -->
+    <header class="lg:hidden flex items-center justify-between bg-gray-900 text-white px-4 py-3">
+      <span class="text-lg font-bold tracking-tight">Creator Panel</span>
+      <details class="relative">
+        <summary class="cursor-pointer list-none select-none text-sm font-medium px-3 py-1.5 rounded bg-gray-800 hover:bg-gray-700 transition-colors">Menu</summary>
+        <nav class="absolute right-0 top-full mt-1 w-48 bg-gray-800 rounded shadow-lg p-2 flex flex-col gap-1 z-50">
+          <a href="#kpis" class="block px-3 py-2 text-sm text-gray-200 hover:bg-gray-700 rounded transition-colors">KPIs</a>
+          <a href="#drivers" class="block px-3 py-2 text-sm text-gray-200 hover:bg-gray-700 rounded transition-colors">Performance Drivers</a>
+          <a href="#details" class="block px-3 py-2 text-sm text-gray-200 hover:bg-gray-700 rounded transition-colors">Details &amp; Alerts</a>
+          <div class="border-t border-gray-700 mt-1 pt-1 px-3 py-2 text-xs text-gray-500">Period: Dec 2026</div>
+        </nav>
+      </details>
+    </header>
+
+    <!-- ===== PAGE HEADER ===== -->
+    <header class="flex flex-wrap items-baseline justify-between gap-2 px-4 pt-6 pb-2 sm:px-6 lg:px-8 lg:pt-8">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900">Creator Dashboard</h1>
+        <p class="text-sm text-gray-500">December 2026 &middot; Last updated: 12 Dec 2026</p>
+      </div>
+      <p class="text-xs text-gray-500">Data source: <a href="data/sample-data.md" class="underline">sample-data.md</a></p>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="px-4 pb-12 sm:px-6 lg:px-8">
+
+      <!-- KPI section -->
+      <section id="kpis" class="mb-10">
+        <h2 class="text-lg font-semibold text-gray-800 mb-4">Key Performance Indicators</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+
+          <!-- KPI 1: Commissions -->
+          <article class="flex flex-col gap-1 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+            <p class="text-xs font-medium uppercase tracking-wider text-gray-500">Commissions</p>
+            <p class="text-3xl font-bold text-gray-900 tabular-nums">&euro;3,555</p>
+            <p class="flex items-center gap-1 text-sm">
+              <span class="text-green-600 font-medium">&#9650; +3.5%</span>
+              <span class="text-gray-500">vs Nov</span>
+            </p>
+            <p class="text-xs text-gray-500">Nov: &euro;3,435</p>
+          </article>
+
+          <!-- KPI 2: Sales -->
+          <article class="flex flex-col gap-1 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+            <p class="text-xs font-medium uppercase tracking-wider text-gray-500">Sales</p>
+            <p class="text-3xl font-bold text-gray-900 tabular-nums">330</p>
+            <p class="flex items-center gap-1 text-sm">
+              <span class="text-green-600 font-medium">&#9650; +5.4%</span>
+              <span class="text-gray-500">vs Nov</span>
+            </p>
+            <p class="text-xs text-gray-500">Nov: 313</p>
+          </article>
+
+          <!-- KPI 3: Conversion rate -->
+          <article class="flex flex-col gap-1 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+            <p class="text-xs font-medium uppercase tracking-wider text-gray-500">Conversion Rate</p>
+            <p class="text-3xl font-bold text-gray-900 tabular-nums">0.087%</p>
+            <p class="flex items-center gap-1 text-sm">
+              <span class="text-green-600 font-medium">&#9650; +0.005pp</span>
+              <span class="text-gray-500">vs Nov</span>
+            </p>
+            <p class="text-xs text-gray-500">Nov: 0.082%</p>
+          </article>
+
+          <!-- KPI 4: Return -->
+          <article class="flex flex-col gap-1 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+            <p class="text-xs font-medium uppercase tracking-wider text-gray-500">Return (ROAS)</p>
+            <p class="text-3xl font-bold text-gray-900 tabular-nums">2.29&times;</p>
+            <p class="flex items-center gap-1 text-sm">
+              <span class="text-gray-500 font-medium">&#9644; 0.0%</span>
+              <span class="text-gray-500">vs Nov</span>
+            </p>
+            <p class="text-xs text-gray-500">Nov: 2.29&times;</p>
+          </article>
+
+        </div>
       </section>
 
-      <section>
-        <h2>Performance Drivers</h2>
+      <!-- Drivers section -->
+      <section id="drivers" class="mb-10">
+        <h2 class="text-lg font-semibold text-gray-800 mb-4">Performance Drivers</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+
+          <!-- ===== Widget 1: Funnel ===== -->
+          <section aria-labelledby="widget-funnel" class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm flex flex-col gap-3">
+            <h3 id="widget-funnel" class="text-sm font-semibold text-gray-800">Funnel — Dec 2026</h3>
+            <figure>
+              <table class="charts-css bar show-labels show-heading data-spacing-4" style="--size: 1;">
+                <caption class="sr-only">Marketing funnel from reach to sales</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Stage</th>
+                    <th scope="col">Count</th>
+                    <th scope="col">% kept</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Reach</th>
+                    <td style="--size: 1.0; --color: #6366f1;">380,000</td>
+                    <td>100%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Interactions</th>
+                    <td style="--size: 0.0689; --color: #6366f1;">26,200</td>
+                    <td>6.89%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Link clicks</th>
+                    <td style="--size: 0.0263; --color: #6366f1;">10,000</td>
+                    <td>2.63%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Sales</th>
+                    <td style="--size: 0.00087; --color: #6366f1;">330</td>
+                    <td>0.087%</td>
+                  </tr>
+                </tbody>
+              </table>
+              <figcaption class="text-xs text-gray-500 mt-2">Only 0.087% of reach converts to sales — big opportunity to improve click-through.</figcaption>
+            </figure>
+          </section>
+
+          <!-- ===== Widget 2: Performance by Platform ===== -->
+          <section aria-labelledby="widget-platform" class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm flex flex-col gap-3">
+            <h3 id="widget-platform" class="text-sm font-semibold text-gray-800">Performance by Platform</h3>
+            <figure>
+              <table class="charts-css bar show-labels show-heading data-spacing-4">
+                <caption class="sr-only">Commissions and return by platform</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Platform</th>
+                    <th scope="col">Commissions</th>
+                    <th scope="col">Return</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Instagram</th>
+                    <td style="--size: 0.92; --color: #e1306c;">€1,230</td>
+                    <td>2.05×</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">TikTok</th>
+                    <td style="--size: 1.0; --color: #000000;">€1,335</td>
+                    <td>2.67×</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">YouTube</th>
+                    <td style="--size: 0.74; --color: #ff0000;">€990</td>
+                    <td>2.20×</td>
+                  </tr>
+                </tbody>
+              </table>
+              <figcaption class="text-xs text-gray-500 mt-2">TikTok leads with <strong class="font-semibold">€1,335 commissions</strong> and a <span class="text-green-600 font-medium">▲ 2.67× return</span> — the best ROAS across all platforms.</figcaption>
+            </figure>
+          </section>
+
+          <!-- ===== Widget 3: Performance by Product ===== -->
+          <section aria-labelledby="widget-product" class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm flex flex-col gap-3">
+            <h3 id="widget-product" class="text-sm font-semibold text-gray-800">Performance by Product</h3>
+            <figure>
+              <table class="charts-css bar show-labels show-heading data-spacing-4">
+                <caption class="sr-only">Sales and commissions by product</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Sales</th>
+                    <th scope="col">Commissions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">A (€50)</th>
+                    <td style="--size: 1.0; --color: #22c55e;">170</td>
+                    <td>€1,275</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">B (€120)</th>
+                    <td style="--size: 0.35; --color: #eab308;">60</td>
+                    <td>€1,080</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">C (€80)</th>
+                    <td style="--size: 0.59; --color: #f59e0b;">100</td>
+                    <td>€1,200</td>
+                  </tr>
+                </tbody>
+              </table>
+              <figcaption class="text-xs text-gray-500 mt-2">Product A sells the most (170 units, €1,275 commissions) but Product B earns €18 per sale — highest margin.</figcaption>
+            </figure>
+          </section>
+
+          <!-- ===== Widget 4: Engagement Rate by Platform + by Product ===== -->
+          <section aria-labelledby="widget-engagement" class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm flex flex-col gap-3">
+            <h3 id="widget-engagement" class="text-sm font-semibold text-gray-800">Engagement Rate</h3>
+            <figure>
+              <table class="charts-css bar show-labels show-heading data-spacing-4 mb-3">
+                <caption class="sr-only">Engagement rate by platform</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Platform</th>
+                    <th scope="col">Rate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Instagram</th>
+                    <td style="--size: 0.75; --color: #e1306c;">6.00%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">TikTok</th>
+                    <td style="--size: 1.0; --color: #000000;">8.00%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">YouTube</th>
+                    <td style="--size: 0.63; --color: #ff0000;">5.00%</td>
+                  </tr>
+                </tbody>
+              </table>
+              <table class="charts-css bar show-labels show-heading data-spacing-4">
+                <caption class="sr-only">Engagement rate by product across all platforms</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Interactions</th>
+                    <th scope="col">Rate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">A</th>
+                    <td style="--size: 1.0; --color: #22c55e;">12,000</td>
+                    <td>3.16%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">B</th>
+                    <td style="--size: 0.57; --color: #eab308;">6,800</td>
+                    <td>1.79%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">C</th>
+                    <td style="--size: 0.62; --color: #f59e0b;">7,400</td>
+                    <td>1.95%</td>
+                  </tr>
+                </tbody>
+              </table>
+              <figcaption class="text-xs text-gray-500 mt-2">TikTok engages best (8.00%); Product A drives the most interactions (12,000 / 3.16% of reach).</figcaption>
+            </figure>
+          </section>
+
+          <!-- ===== Widget 5: Monthly Commissions Trend ===== -->
+          <section aria-labelledby="widget-trend" class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm flex flex-col gap-3">
+            <h3 id="widget-trend" class="text-sm font-semibold text-gray-800">Monthly Commissions Trend</h3>
+            <figure>
+              <table class="charts-css area show-labels show-heading data-spacing-5">
+                <caption class="sr-only">Monthly commissions July to December 2026</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Month</th>
+                    <th scope="col">Commissions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Jul</th>
+                    <td style="--size: 0.71; --color: #6366f1;">€2,520</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Aug</th>
+                    <td style="--size: 0.82; --color: #6366f1;">€2,910</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Sep</th>
+                    <td style="--size: 0.88; --color: #6366f1;">€3,135</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Oct</th>
+                    <td style="--size: 0.93; --color: #6366f1;">€3,315</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Nov</th>
+                    <td style="--size: 0.97; --color: #6366f1;">€3,435</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Dec</th>
+                    <td style="--size: 1.0; --color: #6366f1;">€3,555</td>
+                  </tr>
+                </tbody>
+              </table>
+              <figcaption class="text-xs text-gray-500 mt-2">Commissions grew steadily from €2,520 (Jul) to €3,555 (Dec) — <strong class="font-semibold">+41% over 6 months</strong>.</figcaption>
+            </figure>
+          </section>
+
+          <!-- ===== Widget 6: Content Activity per Platform ===== -->
+          <section aria-labelledby="widget-content" class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm flex flex-col gap-3">
+            <h3 id="widget-content" class="text-sm font-semibold text-gray-800">Content Activity</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <caption class="sr-only">Content pieces published per platform in December</caption>
+                <thead>
+                  <tr class="border-b border-gray-200">
+                    <th scope="col" class="py-2 pr-4 font-medium text-gray-600">Platform</th>
+                    <th scope="col" class="py-2 pr-4 font-medium text-gray-600 tabular-nums text-right">Posts</th>
+                    <th scope="col" class="py-2 pr-4 font-medium text-gray-600 tabular-nums text-right">Stories</th>
+                    <th scope="col" class="py-2 pr-4 font-medium text-gray-600 tabular-nums text-right">Reels/Shorts</th>
+                    <th scope="col" class="py-2 font-medium text-gray-600 tabular-nums text-right">Videos</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-gray-100">
+                    <th scope="row" class="py-2 pr-4 font-medium text-gray-800">Instagram</th>
+                    <td class="py-2 pr-4 tabular-nums text-right text-gray-700">20</td>
+                    <td class="py-2 pr-4 tabular-nums text-right text-gray-700">40</td>
+                    <td class="py-2 pr-4 tabular-nums text-right text-gray-700">15</td>
+                    <td class="py-2 tabular-nums text-right text-gray-700">5</td>
+                  </tr>
+                  <tr class="border-b border-gray-100">
+                    <th scope="row" class="py-2 pr-4 font-medium text-gray-800">TikTok</th>
+                    <td class="py-2 pr-4 tabular-nums text-right text-gray-700">15</td>
+                    <td class="py-2 pr-4 tabular-nums text-right text-gray-700">0</td>
+                    <td class="py-2 pr-4 tabular-nums text-right text-gray-700">35</td>
+                    <td class="py-2 tabular-nums text-right text-gray-700">10</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="py-2 pr-4 font-medium text-gray-800">YouTube</th>
+                    <td class="py-2 pr-4 tabular-nums text-right text-gray-700">8</td>
+                    <td class="py-2 pr-4 tabular-nums text-right text-gray-700">0</td>
+                    <td class="py-2 pr-4 tabular-nums text-right text-gray-700">12</td>
+                    <td class="py-2 tabular-nums text-right text-gray-700">6</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-gray-500 mt-1">Instagram posts the most stories (40); TikTok focuses on short-form (35 reels/shorts).</p>
+          </section>
+
+        </div>
       </section>
 
-      <section>
-        <h2>Details &amp; Alerts</h2>
+      <!-- Details section -->
+      <section id="details">
+        <h2 class="text-lg font-semibold text-gray-800 mb-4">Details &amp; Alerts</h2>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 mb-6">
+
+          <!-- ===== Products Table ===== -->
+          <section aria-labelledby="table-products" class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm flex flex-col gap-3">
+            <h3 id="table-products" class="text-sm font-semibold text-gray-800">Products</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <caption class="sr-only">Product performance summary for December 2026</caption>
+                <thead>
+                  <tr class="border-b border-gray-200">
+                    <th scope="col" class="py-2 pr-3 font-medium text-gray-600">Product</th>
+                    <th scope="col" class="py-2 pr-3 font-medium text-gray-600 tabular-nums text-right">Price</th>
+                    <th scope="col" class="py-2 pr-3 font-medium text-gray-600 tabular-nums text-right">Comm./sale</th>
+                    <th scope="col" class="py-2 pr-3 font-medium text-gray-600 tabular-nums text-right">Sales</th>
+                    <th scope="col" class="py-2 pr-3 font-medium text-gray-600 tabular-nums text-right">Commissions</th>
+                    <th scope="col" class="py-2 pr-3 font-medium text-gray-600 tabular-nums text-right">Share</th>
+                    <th scope="col" class="py-2 font-medium text-gray-600 tabular-nums text-right">ROI (campaign)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-gray-100">
+                    <th scope="row" class="py-2 pr-3 font-medium text-gray-800">A</th>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;50</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;7.50</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">170</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;1,275</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">35.9%</td>
+                    <td class="py-2 tabular-nums text-right text-gray-700">1.38&times;</td>
+                  </tr>
+                  <tr class="border-b border-gray-100">
+                    <th scope="row" class="py-2 pr-3 font-medium text-gray-800">B</th>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;120</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;18.00</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">60</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;1,080</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">30.4%</td>
+                    <td class="py-2 tabular-nums text-right text-gray-700">1.80&times;</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="py-2 pr-3 font-medium text-gray-800">C</th>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;80</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;12.00</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">100</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;1,200</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">33.8%</td>
+                    <td class="py-2 tabular-nums text-right text-gray-700">1.68&times;</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ===== Platforms Table ===== -->
+          <section aria-labelledby="table-platforms" class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm flex flex-col gap-3">
+            <h3 id="table-platforms" class="text-sm font-semibold text-gray-800">Platforms</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <caption class="sr-only">Platform performance summary for December 2026</caption>
+                <thead>
+                  <tr class="border-b border-gray-200">
+                    <th scope="col" class="py-2 pr-3 font-medium text-gray-600">Platform</th>
+                    <th scope="col" class="py-2 pr-3 font-medium text-gray-600 tabular-nums text-right">Reach</th>
+                    <th scope="col" class="py-2 pr-3 font-medium text-gray-600 tabular-nums text-right">Eng. rate</th>
+                    <th scope="col" class="py-2 pr-3 font-medium text-gray-600 tabular-nums text-right">Conversions</th>
+                    <th scope="col" class="py-2 pr-3 font-medium text-gray-600 tabular-nums text-right">Commissions</th>
+                    <th scope="col" class="py-2 pr-3 font-medium text-gray-600 tabular-nums text-right">Return</th>
+                    <th scope="col" class="py-2 font-medium text-gray-600">Best at</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-gray-100">
+                    <th scope="row" class="py-2 pr-3 font-medium text-gray-800">Instagram</th>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">120k</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">6.00%</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">115</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;1,230</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">2.05&times;</td>
+                    <td class="py-2 text-gray-700"><span class="text-xs bg-purple-100 text-purple-800 font-medium px-2 py-0.5 rounded">Stories (40)</span></td>
+                  </tr>
+                  <tr class="border-b border-gray-100">
+                    <th scope="row" class="py-2 pr-3 font-medium text-gray-800">TikTok</th>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">200k</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">8.00%</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">140</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;1,335</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">2.67&times;</td>
+                    <td class="py-2 text-gray-700"><span class="text-xs bg-green-100 text-green-800 font-medium px-2 py-0.5 rounded">ROAS &amp; Engagement</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="py-2 pr-3 font-medium text-gray-800">YouTube</th>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">60k</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">5.00%</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">75</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;990</td>
+                    <td class="py-2 pr-3 tabular-nums text-right text-gray-700">2.20&times;</td>
+                    <td class="py-2 text-gray-700"><span class="text-xs bg-blue-100 text-blue-800 font-medium px-2 py-0.5 rounded">Conversion (0.125%)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ===== Campaigns Table ===== -->
+        <section aria-labelledby="table-campaigns" class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm flex flex-col gap-3 mb-6">
+          <h3 id="table-campaigns" class="text-sm font-semibold text-gray-800">Campaigns</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <caption class="sr-only">Campaign performance for H2 2026</caption>
+              <thead>
+                <tr class="border-b border-gray-200">
+                  <th scope="col" class="py-2 pr-3 font-medium text-gray-600">Campaign</th>
+                  <th scope="col" class="py-2 pr-3 font-medium text-gray-600">Dates</th>
+                  <th scope="col" class="py-2 pr-3 font-medium text-gray-600">Platform</th>
+                  <th scope="col" class="py-2 pr-3 font-medium text-gray-600">Product</th>
+                  <th scope="col" class="py-2 pr-3 font-medium text-gray-600 tabular-nums text-right">Cost</th>
+                  <th scope="col" class="py-2 pr-3 font-medium text-gray-600 tabular-nums text-right">Commissions</th>
+                  <th scope="col" class="py-2 pr-3 font-medium text-gray-600 tabular-nums text-right">Return</th>
+                  <th scope="col" class="py-2 font-medium text-gray-600">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-gray-100">
+                  <th scope="row" class="py-2 pr-3 font-medium text-gray-800">Summer Push</th>
+                  <td class="py-2 pr-3 text-gray-700"><time datetime="2026-07-01">Jul 1</time>&ndash;<time datetime="2026-07-31">Jul 31</time></td>
+                  <td class="py-2 pr-3 text-gray-700">Instagram</td>
+                  <td class="py-2 pr-3 text-gray-700">A</td>
+                  <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;300</td>
+                  <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;375</td>
+                  <td class="py-2 pr-3 tabular-nums text-right text-gray-700">1.25&times;</td>
+                  <td class="py-2"><span class="text-xs bg-yellow-100 text-yellow-800 font-medium px-2 py-0.5 rounded">&#9632; Average</span></td>
+                </tr>
+                <tr class="border-b border-gray-100">
+                  <th scope="row" class="py-2 pr-3 font-medium text-gray-800">TikTok Viral</th>
+                  <td class="py-2 pr-3 text-gray-700"><time datetime="2026-08-15">Aug 15</time>&ndash;<time datetime="2026-09-15">Sep 15</time></td>
+                  <td class="py-2 pr-3 text-gray-700">TikTok</td>
+                  <td class="py-2 pr-3 text-gray-700">C</td>
+                  <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;250</td>
+                  <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;480</td>
+                  <td class="py-2 pr-3 tabular-nums text-right text-gray-700">1.92&times;</td>
+                  <td class="py-2"><span class="text-xs bg-green-100 text-green-800 font-medium px-2 py-0.5 rounded">&#9650; Strong</span></td>
+                </tr>
+                <tr class="border-b border-gray-100">
+                  <th scope="row" class="py-2 pr-3 font-medium text-gray-800">YouTube Tutorial</th>
+                  <td class="py-2 pr-3 text-gray-700"><time datetime="2026-09-01">Sep 1</time>&ndash;<time datetime="2026-09-30">Sep 30</time></td>
+                  <td class="py-2 pr-3 text-gray-700">YouTube</td>
+                  <td class="py-2 pr-3 text-gray-700">B</td>
+                  <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;200</td>
+                  <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;450</td>
+                  <td class="py-2 pr-3 tabular-nums text-right text-gray-700">2.25&times;</td>
+                  <td class="py-2"><span class="text-xs bg-green-100 text-green-800 font-medium px-2 py-0.5 rounded">&#9650; Strong</span></td>
+                </tr>
+                <tr class="border-b border-gray-100">
+                  <th scope="row" class="py-2 pr-3 font-medium text-gray-800">Fall Launch</th>
+                  <td class="py-2 pr-3 text-gray-700"><time datetime="2026-10-01">Oct 1</time>&ndash;<time datetime="2026-10-31">Oct 31</time></td>
+                  <td class="py-2 pr-3 text-gray-700">Instagram</td>
+                  <td class="py-2 pr-3 text-gray-700">B</td>
+                  <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;350</td>
+                  <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;540</td>
+                  <td class="py-2 pr-3 tabular-nums text-right text-gray-700">1.54&times;</td>
+                  <td class="py-2"><span class="text-xs bg-yellow-100 text-yellow-800 font-medium px-2 py-0.5 rounded">&#9632; Average</span></td>
+                </tr>
+                <tr class="border-b border-gray-100">
+                  <th scope="row" class="py-2 pr-3 font-medium text-gray-800">Holiday Countdown</th>
+                  <td class="py-2 pr-3 text-gray-700"><time datetime="2026-11-15">Nov 15</time>&ndash;<time datetime="2026-12-15">Dec 15</time></td>
+                  <td class="py-2 pr-3 text-gray-700">TikTok</td>
+                  <td class="py-2 pr-3 text-gray-700">A</td>
+                  <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;300</td>
+                  <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;450</td>
+                  <td class="py-2 pr-3 tabular-nums text-right text-gray-700">1.50&times;</td>
+                  <td class="py-2"><span class="text-xs bg-yellow-100 text-yellow-800 font-medium px-2 py-0.5 rounded">&#9632; Average</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-2 pr-3 font-medium text-gray-800">Year-End Push</th>
+                  <td class="py-2 pr-3 text-gray-700"><time datetime="2026-12-01">Dec 1</time>&ndash;<time datetime="2026-12-31">Dec 31</time></td>
+                  <td class="py-2 pr-3 text-gray-700">YouTube</td>
+                  <td class="py-2 pr-3 text-gray-700">C</td>
+                  <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;250</td>
+                  <td class="py-2 pr-3 tabular-nums text-right text-gray-700">&euro;360</td>
+                  <td class="py-2 pr-3 tabular-nums text-right text-gray-700">1.44&times;</td>
+                  <td class="py-2"><span class="text-xs bg-yellow-100 text-yellow-800 font-medium px-2 py-0.5 rounded">&#9632; Average</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===== Alerts ===== -->
+        <section aria-labelledby="alerts-heading" class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm flex flex-col gap-3 mb-6">
+          <h3 id="alerts-heading" class="text-sm font-semibold text-gray-800">Alerts</h3>
+          <ul class="flex flex-col gap-3">
+            <li class="flex items-start gap-3 rounded-lg border border-gray-200 bg-white p-4">
+              <span class="mt-0.5 text-lg shrink-0" aria-hidden="true">&#128200;</span>
+              <div>
+                <p class="text-sm font-semibold text-gray-900">Drop &mdash; Instagram Conversion Rate</p>
+                <p class="text-sm text-gray-600">Conversion rate fell from <strong>0.110%</strong> (Nov) to <strong>0.096%</strong> (Dec). <span class="text-red-600 font-medium">&#9660; &minus;0.014 pp (&minus;12.7%)</span></p>
+                <p class="text-xs text-gray-500 mt-1">Suggested action: Review Instagram ad targeting and creative for December; investigate audience fatigue.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3 rounded-lg border border-gray-200 bg-white p-4">
+              <span class="mt-0.5 text-lg shrink-0" aria-hidden="true">&#9889;</span>
+              <div>
+                <p class="text-sm font-semibold text-gray-900">Spike &mdash; TikTok Engagement Rate</p>
+                <p class="text-sm text-gray-600">Engagement rate jumped from <strong>6.50%</strong> (Nov) to <strong>8.00%</strong> (Dec). <span class="text-green-600 font-medium">&#9650; +1.50 pp (+23.1%)</span></p>
+                <p class="text-xs text-gray-500 mt-1">Suggested action: Analyse TikTok Dec content strategy; replicate winning formats on Instagram and YouTube.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3 rounded-lg border border-gray-200 bg-white p-4">
+              <span class="mt-0.5 text-lg shrink-0" aria-hidden="true">&#9888;</span>
+              <div>
+                <p class="text-sm font-semibold text-gray-900">Anomaly &mdash; YouTube Ad Spend Efficiency</p>
+                <p class="text-sm text-gray-600">YouTube has the highest conversion rate (<strong>0.125%</strong>) yet its ROAS (<strong>2.20&times;</strong>) is below the average (<strong>2.29&times;</strong>). Low reach volume (60k) caps total commissions.</p>
+                <p class="text-xs text-gray-500 mt-1">Suggested action: Increase YouTube ad budget to scale reach while maintaining the high conversion rate.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- ===== CSS-only Tabs: Filtered Lists ===== -->
+        <section aria-labelledby="lists-heading" class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm flex flex-col gap-3">
+          <h3 id="lists-heading" class="text-sm font-semibold text-gray-800">Quick Insights</h3>
+
+          <!-- CSS-only tabs: radios as first siblings, labels reference via for="", panels via peer-checked -->
+
+          <!-- Radios — previous siblings of both labels and panels -->
+          <input type="radio" name="insights" id="insight-products" class="sr-only peer/p1" checked />
+          <input type="radio" name="insights" id="insight-platforms" class="sr-only peer/p2" />
+          <input type="radio" name="insights" id="insight-campaigns" class="sr-only peer/p3" />
+          <input type="radio" name="insights" id="insight-opportunities" class="sr-only peer/p4" />
+
+          <!-- Tab labels row — comes before panels in DOM → rendered above them -->
+          <div class="flex flex-wrap gap-1 border-b border-gray-200 pb-2">
+            <label for="insight-products" class="cursor-pointer rounded px-3 py-1.5 text-sm font-medium transition-colors peer-checked/p1:bg-primary peer-checked/p1:text-white bg-gray-100 text-gray-600">Top Products</label>
+            <label for="insight-platforms" class="cursor-pointer rounded px-3 py-1.5 text-sm font-medium transition-colors peer-checked/p2:bg-primary peer-checked/p2:text-white bg-gray-100 text-gray-600">Top Platforms</label>
+            <label for="insight-campaigns" class="cursor-pointer rounded px-3 py-1.5 text-sm font-medium transition-colors peer-checked/p3:bg-primary peer-checked/p3:text-white bg-gray-100 text-gray-600">Top Campaigns</label>
+            <label for="insight-opportunities" class="cursor-pointer rounded px-3 py-1.5 text-sm font-medium transition-colors peer-checked/p4:bg-primary peer-checked/p4:text-white bg-gray-100 text-gray-600">Improvements</label>
+          </div>
+
+          <!-- Tab panels — direct children of section so peer-checked works -->
+          <div class="hidden peer-checked/p1:block">
+            <ol class="list-decimal list-inside flex flex-col gap-2 text-sm text-gray-700">
+              <li><strong class="font-semibold text-gray-900">Product A</strong> &mdash; 170 sales, &euro;1,275 commissions</li>
+              <li><strong class="font-semibold text-gray-900">Product C</strong> &mdash; 100 sales, &euro;1,200 commissions</li>
+              <li><strong class="font-semibold text-gray-900">Product B</strong> &mdash; 60 sales, &euro;1,080 commissions</li>
+            </ol>
+          </div>
+
+          <div class="hidden peer-checked/p2:block">
+            <ol class="list-decimal list-inside flex flex-col gap-2 text-sm text-gray-700">
+              <li><strong class="font-semibold text-gray-900">TikTok</strong> &mdash; &euro;1,335 commissions, 2.67&times; ROAS</li>
+              <li><strong class="font-semibold text-gray-900">Instagram</strong> &mdash; &euro;1,230 commissions, 2.05&times; ROAS</li>
+              <li><strong class="font-semibold text-gray-900">YouTube</strong> &mdash; &euro;990 commissions, 2.20&times; ROAS</li>
+            </ol>
+          </div>
+
+          <div class="hidden peer-checked/p3:block">
+            <ol class="list-decimal list-inside flex flex-col gap-2 text-sm text-gray-700">
+              <li><strong class="font-semibold text-gray-900">YouTube Tutorial</strong> &mdash; 2.25&times; return (&euro;450 / &euro;200)</li>
+              <li><strong class="font-semibold text-gray-900">TikTok Viral</strong> &mdash; 1.92&times; return (&euro;480 / &euro;250)</li>
+              <li><strong class="font-semibold text-gray-900">Fall Launch</strong> &mdash; 1.54&times; return (&euro;540 / &euro;350)</li>
+            </ol>
+          </div>
+
+          <div class="hidden peer-checked/p4:block">
+            <ul class="flex flex-col gap-2 text-sm text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-red-500 shrink-0 mt-0.5" aria-hidden="true">&#9650;</span>
+                <span><strong class="font-semibold text-gray-900">Instagram conversion</strong> dropped 12.7% &mdash; refresh ad creative and targeting.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-yellow-500 shrink-0 mt-0.5" aria-hidden="true">&#9650;</span>
+                <span><strong class="font-semibold text-gray-900">YouTube reach</strong> is only 60k &mdash; increase ad budget to scale the high conversion rate (0.125%).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-yellow-500 shrink-0 mt-0.5" aria-hidden="true">&#9650;</span>
+                <span><strong class="font-semibold text-gray-900">Funnel drop-off</strong> &mdash; only 2.63% of reach click links; improve CTA and link placement.</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
       </section>
+
     </main>
 
-    <footer>
+    <!-- ===== FOOTER ===== -->
+    <footer class="text-center text-xs text-gray-500 py-4 border-t border-gray-100 lg:col-start-2">
+      Creator Dashboard &middot; Data from Dec 2026
     </footer>
+
   </body>
 </html>
