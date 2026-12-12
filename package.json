@@ -1,0 +1,17 @@
+{
+  "name": "creator-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx @tailwindcss/cli -i src/input.css -o dist/output.css --watch",
+    "build": "npx @tailwindcss/cli -i src/input.css -o dist/output.css --minify"
+  },
+  "dependencies": {
+    "charts.css": "^1.2.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.0.0",
+    "@tailwindcss/cli": "^4.0.0"
+  }
+}
