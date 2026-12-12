@@ -35,3 +35,12 @@
 ### Breakpoints
 - Mobile-first approach
 - Only sm, md, lg, xl breakpoints
+
+## Colour rules
+
+- **Palette**: The @theme block defines the full colour palette. Never hardcode hex values in className strings (no `*-[#abc]` arbitrary values). Use only the custom tokens: `forest`, `brand`, `brand-dark`, `mint`, `mint-soft`, `lime`, `page`, `line`, `ink`, `muted`, `product-a`, `product-b`, `product-c`, `instagram`, `tiktok`, `youtube`, `danger`, `warning`, `success`.
+- **60/30/10**: Background = `page` (60 %), cards/surfaces = `white` (30 %), accent = `brand` (10 %). Sidebar uses `forest`.
+- **Products and platforms** use dedicated tokens by name (never generic colours): `product-a`, `product-b`, `product-c` for product bars; `instagram`, `tiktok`, `youtube` for platform bars.
+- **Status never by colour alone**: Always pair semantic colour (danger, warning, success) with a text label or icon (▲ ▼ ■) so meaning is clear without colour perception.
+- **Lime** (`lime`) is used only on dark backgrounds (forest sidebar) for focus outlines. Do not use lime as a text or background colour on white/light surfaces.
+- **Built-in palette** (`red-*`, `green-*`, `yellow-*`, etc.) is allowed only for tinted background variants when no @theme token exists (e.g. `bg-red-50` for a red-tinted badge background). In those cases, pair with a @theme text colour like `text-danger`.
